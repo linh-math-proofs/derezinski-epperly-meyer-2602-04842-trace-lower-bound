@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Inapproximability Does Not Force Ω(t/ε) Matrix-Vector Products for Relative-Error Spectral Sums"
+  description: "Dereziński, Epperly, and Meyer (COLT 2026, arXiv:2602.04842, Section 4) asked whether relative-error estimation of the spectral sum tr(f(A)) to accuracy ε requires Ω(t/ε) matrix-vector products whenever f is inapproximable by polynomials of degree t. We show that it does not. On a (t+2)-point subset of [0,1], a (t, 15/32)-inapproximable step function admits an estimator using O(√t/ε + t) products in every dimension. On the interval [0,1], every function in a cone of operator-monotone functions, including x/(x+δ) and ln(1+x/δ) with δ = 1/(16t²), admits an estimator using O(√t/ε + t ln(1/ε)) products, although x/(x+δ) is inapproximable with α independent of t; for x/(x+δ) and x + x/(x+δ) the term t ln(1/ε) is necessary. Conversely, inapproximability forces Ω(t) products at constant accuracy, and a continuous ramp comparable to x does force Ω(t/ε). The upper bounds handle part of the spectrum with plain products of A, so that only a few probes pay the polynomial degree."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["cs.DS", "math.NA"]
+  msc2020: ["65F60", "68Q25", "65C05", "41A50"]
+
+sources:
+  - title: "Inapproximability Does Not Force Ω(t/ε) Matrix-Vector Products for Relative-Error Spectral Sums"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/derezinski-epperly-meyer-2602-04842-trace-lower-bound"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/derezinski-epperly-meyer-2602-04842-trace-lower-bound/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "The matrix-vector complexity of Ax=b"
+    authors:
+      - "Michał Dereziński"
+      - "Ethan N. Epperly"
+      - "Raphael A. Meyer"
+    id: "arxiv:2602.04842"
+    type: "paper"
+    location: "https://arxiv.org/abs/2602.04842"
+    relationship: "background"
+    note: "Section 4 (Conclusion), last question: whether (t, α)-inapproximability of f forces an Ω(t/ε) lower bound for estimating tr(f(A)) to relative error ε. Answered in the negative."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Lean formalizes Part I of the Research Note (Sections 2–3, Theorem 1.1) and proves DerezinskiEpperlyMeyer2602.main_target : ¬ RelErrorLowerBound (answer := false): for α = 15/32 no constant c > 0 admits, for all bounded S, t ≥ 1, ε in (0,1/2), nonnegative (t, α)-inapproximable f on S, and all sufficiently large n, a lower bound c·t/ε on the matvec count of every randomized adaptive algorithm achieving relative error ε with probability ≥ 2/3. The witness is (S_t, f_t) with the two-stage algorithm. Sections 4–5 (the operator-monotone cone on [0,1] and the lower bounds) are not formalized, and the second inequality of (1.4) appears only in instantiated form. Independently checked with Lake and Comparator (--paranoid) using only the standard axioms."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Carbon"
+        - "Gemini 4 Neon"
+        - "Claude Opus 5.5"
+        - "Gemini Helium"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language models Gemini 4 Carbon, Gemini 4 Neon, Claude Opus 5.5, and Gemini Helium did the heavy lifting on both the proof and the prose. The archived Lean proof was independently checked with Lake and Comparator (--paranoid) using only standard axioms."
+
+fidelity:
+  divergences: "(1) The Lean model always issues the Stage-2 queries (exactly K + m(t+1) matvecs) and ignores their responses when rank(AG) < K; the paper runs Stage 2 only when rank(AG) = K. The worst-case count Q(t, ε) = K + m(t+1) is identical. (2) Lean evaluates p_{t+1}(A) z_j from the Krylov responses A z_j, ..., A^{t+1} z_j using the monomial coefficients of p_{t+1}; the paper uses the factored recursion w_i = w_{i-1} - λ_i^{-1} A w_{i-1}. Both use t+1 matvecs per probe and compute the same vector. (3) DerezinskiEpperlyMeyer2602.theorem1 exports the inapproximability lower bound with α = 15/32 (Theorem 1.1(a)); it does not export the exact minimax equality min max |p − f_t| = E_t of Proposition 2.2, although the attaining polynomial q* is constructed inside its proof. (4) DerezinskiEpperlyMeyer2602.queryBudget_lt exports only the first inequality Q(t, ε) < 2√(6(t+1))/ε + t + 2 of (1.4); the second inequality and the choice ε = min(c/6, 1/4), t > 192/c² are folded into DerezinskiEpperlyMeyer2602.exists_params_budget_lt. (5) discNode t i is 0-indexed (i = 0, ..., t), whereas the paper writes λ_i for i = 1, ..., t+1. (6) Lean states inapproximability with sup over S relative to the least upper bound M of f on S (M = 1 here), which agrees with the paper's formulation on the finite set S_t, and requires the algorithm's output to be measurable in the seed, which the paper's algorithm satisfies."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "DerezinskiEpperlyMeyer2602"
+  statements:
+    - source: "Inapproximability Does Not Force Ω(t/ε) Matrix-Vector Products for Relative-Error Spectral Sums"
+      lean: "DerezinskiEpperlyMeyer2602.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

@@ -1,0 +1,65 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Algorithm", "Basic", "ChebBound", "Cost", "GaussRank", "Hutchinson", "Inapprox", "RankMeas", "Setup", "SpectralProj", "Theorem2", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Algorithm"
+roots = ["Algorithm"]
+
+[[lean_lib]]
+name = "Basic"
+roots = ["Basic"]
+
+[[lean_lib]]
+name = "ChebBound"
+roots = ["ChebBound"]
+
+[[lean_lib]]
+name = "Cost"
+roots = ["Cost"]
+
+[[lean_lib]]
+name = "GaussRank"
+roots = ["GaussRank"]
+
+[[lean_lib]]
+name = "Hutchinson"
+roots = ["Hutchinson"]
+
+[[lean_lib]]
+name = "Inapprox"
+roots = ["Inapprox"]
+
+[[lean_lib]]
+name = "RankMeas"
+roots = ["RankMeas"]
+
+[[lean_lib]]
+name = "Setup"
+roots = ["Setup"]
+
+[[lean_lib]]
+name = "SpectralProj"
+roots = ["SpectralProj"]
+
+[[lean_lib]]
+name = "Theorem2"
+roots = ["Theorem2"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

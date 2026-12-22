@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Inapproximability Does Not Force Ω(t/ε) Matrix-Vector Products for Relative-Error Spectral Sums"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Dereziński, Epperly, and Meyer (COLT 2026, arXiv:2602.04842, Section 4) asked whether relative-error estimation of the spectral sum tr(f(A)) to accuracy ε requires Ω(t/ε) matrix-vector products whenever f is inapproximable by polynomials of degree t. We show that it does not. On a (t+2)-point subset of [0,1], a (t, 15/32)-inapproximable step function admits an estimator using O(√t/ε + t) products in every dimension. On the interval [0,1], every function in a cone of operator-monotone functions, including x/(x+δ) and ln(1+x/δ) with δ = 1/(16t²), admits an estimator using O(√t/ε + t ln(1/ε)) products, although x/(x+δ) is inapproximable with α independent of t; for x/(x+δ) and x + x/(x+δ) the term t ln(1/ε) is necessary. Conversely, inapproximability forces Ω(t) products at constant accuracy, and a continuous ramp comparable to x does force Ω(t/ε). The upper bounds handle part of the spectrum with plain products of A, so that only a few probes pay the polynomial degree."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/derezinski-epperly-meyer-2602-04842-trace-lower-bound"
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.25545176"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25545176"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "matrix-vector query complexity"
+  - "trace estimation"
+  - "spectral sums"
+  - "Hutchinson estimator"
+  - "polynomial inapproximability"
+  - "Chebyshev polynomials"
+references:
+  - type: article
+    title: "The matrix-vector complexity of Ax=b"
+    authors:
+      - given-names: "Michał"
+        family-names: "Dereziński"
+      - given-names: "Ethan N."
+        family-names: "Epperly"
+      - given-names: "Raphael A."
+        family-names: "Meyer"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2602.04842"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2602.04842"

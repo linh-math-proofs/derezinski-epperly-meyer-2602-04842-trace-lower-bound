@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [
+    "DerezinskiEpperlyMeyer2602.answer"
+  ],
+  "theorem_names": [
+    "DerezinskiEpperlyMeyer2602.main_target"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

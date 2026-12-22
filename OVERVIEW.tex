@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor,tikz,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!40!black,urlcolor=blue!45!black,pdftitle={Overview: Inapproximability Does Not Force Omega(t/epsilon) Matvecs},pdfauthor={Linh V. H. Le}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\begin{document}
+
+\begin{center}
+{\large\bfseries Inapproximability Does Not Force $\Omega(t/\eps)$ Matrix-Vector\\[2pt] Products for Relative-Error Spectral Sums}\\[6pt]
+{\normalsize Linh V. H. Le \quad$\cdot$\quad Overview of the Research Note}
+\end{center}
+\hrule
+\smallskip
+
+\textbf{Question.} For $f(x)=x$, relative-error trace estimation costs $\Theta(1/\eps)$ matrix-vector products (Hutch++ of Meyer, Musco, Musco, and Woodruff, 2021; lower bound by Meyer, 2024). Dereziński, Epperly, and Meyer (COLT 2026, \href{https://arxiv.org/abs/2602.04842}{arXiv:2602.04842}, Theorem~2.4 and Theorem~A.1) proved that if $f$ is $(t,\alpha)$-inapproximable on a bounded set $\mathcal S$ then $\Omega(t)$ products are needed for additive error $O(\|f(A)\|_{\mathrm F})$. In Section~4 they asked whether inapproximability forces $\Omega(t/\eps)$ products for relative error $\eps$.
+
+\textbf{Answer: no.} Let $\delta = 1/(16t^2)$, let $\lambda_1=\delta<\dots<\lambda_{t+1}=1$ be the Chebyshev extrema of $[\delta,1]$, and let $\mathcal S_t=\{0,\lambda_1,\dots,\lambda_{t+1}\}$ and $f_t=\mathbf 1_{x\ge\delta}$. Then $f_t$ is $(t,\tfrac{15}{32})$-inapproximable on $\mathcal S_t$, yet for every $\eps\in(0,\tfrac12)$ and every $n$ a randomized algorithm estimates $\tr(f_t(A))$ to relative error $\eps$ with probability at least $2/3$, using a worst-case number $Q(t,\eps)$ of products with
+\[
+  Q(t,\eps) \;<\; \frac{2\sqrt{6(t+1)}}{\eps}+t+2 \;\le\; \Bigl(\frac{4\sqrt3}{\sqrt t}+3\eps\Bigr)\frac{t}{\eps}.
+\]
+So no constant $c>0$ gives a lower bound $c\,t/\eps$. It is not a finite-spectrum artifact: on $[0,1]$, $\phi_t = x/(x+\delta)$ and $g_t = x + x/(x+\delta)$ are $(t,\frac{1}{2\sqrt e})$- and $(t,\frac{8}{33\sqrt e})$-inapproximable, yet they, like every function in the Loewner--Stieltjes cone $\mathcal L_\delta$ (which also contains $\ln(1+x/\delta)$ and $(x+\delta)^p-\delta^p$), are estimated with fewer than $98\sqrt t/\eps + 5t\ln(20/\eps) + 6$ products for all $n$.
+
+\textbf{Mechanism.} Here $f_t(A)$ is the orthogonal projection onto $\operatorname{range}(A)$, so $\tr(f_t(A))=\rank A$, and the degree-$(t+1)$ interpolant $p_{t+1}$ of $f_t$ on $\mathcal S_t$ gives $p_{t+1}(A) = f_t(A)$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,inner sep=5pt,text width=5.6cm,minimum height=1.1cm}]
+\node[box,fill=blue!6] (s1) at (0,0) {\textbf{Stage 1}\\ $K\approx\sqrt{6(t+1)}/\eps$ products\\ $Y=AG$, degree $1$ in $A$};
+\node[box,fill=green!6] (s2) at (9.4,0) {\textbf{Stage 2}\\ $m\approx 6/(\eps^2K)$ probes\\ $z^\top p_{t+1}(A)\,z$, degree $t+1$};
+\draw[-latex,thick] (s1) -- node[above,font=\footnotesize]{$\rank Y=K$} node[below,font=\footnotesize]{trace $\ge K$} (s2);
+\node[below=4pt,font=\footnotesize] at (s1.south) {$\rank Y<K$: output $\rank Y$ (exact)};
+\node[below=4pt,font=\footnotesize] at (s2.south) {relative variance $\le 2/(mK)\le \eps^2/3$};
+\end{tikzpicture}
+\end{center}
+
+Hutch++ on $p_{t+1}(A)$ would cost $O(t/\eps)$. Instead, Stage~1 resolves every input with $\rank A<K$ exactly from $Y = AG$, at one product of $A$ per sketch vector, the regime where Hutchinson's relative variance would be large. Stage~2 runs plain degree-$(t+1)$ Hutchinson probes on $p_{t+1}(A)$ only when $\rank A\ge K$, and then $m = O(1/(\eps^2K))$ probes suffice. Balancing $K$ against $m(t+1)$ gives $K\asymp\sqrt t/\eps$. On $[0,1]$ a Rayleigh--Ritz sketch deflates the top eigenspace instead.
+
+\textbf{Phase diagram.} The rate is set by the decay of the degree-$D$ error beyond $t$.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Function and spectrum & Degree-$D$ error & Matrix-vector complexity \\
+\midrule
+step $f_t$ on $\mathcal S_t$ ($t+2$ points) & $0$ for $D \ge t+1$ & $O(\sqrt t/\eps + t)$ \\
+$\phi_t$, $g_t$ on $[0,1]$ & geometric in $D/t$ & $O(\sqrt t/\eps + t\ln(1/\eps))$; $\Omega(t\ln(1/\eps))$ needed \\
+all of $\mathcal L_\delta$ on $[0,1]$ & --- & $O(\sqrt t/\eps + t\ln(1/\eps))$ \\
+ramp $r_t$, $x\le r_t(x)\le 2x$, on $[0,1]$ & $>t/(11D)$ for $D\ge 2t$ & $\Omega(t/\eps)$ \\
+any $(t,\alpha)$-inapproximable $f$ & --- & $\Omega(t)$ for $\eps<\alpha/4$ \\
+infinitely many zeros & --- & unbounded as $n\to\infty$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Trust boundary.} Lean, with only the standard axioms, formalizes the finite-spectrum result: inapproximability of $(\mathcal S_t, f_t)$, the Gaussian rank identity $\rank(AG)=\min(\rank A,K)$ a.s., the correctness of the two-stage algorithm for every $n$, the bound $Q(t,\eps) < 2\sqrt{6(t+1)}/\eps + t + 2$, for every $c>0$ a choice of $(t,\eps)$ with $Q(t,\eps) < c\,t/\eps$, and hence the negation of the conjectured bound at $\alpha=\tfrac{15}{32}$. The $[0,1]$ results and all lower bounds in the table are proved in prose in the Research Note and checked numerically, not in Lean. Archive: \url{https://doi.org/10.5281/zenodo.25545176}.
+
+\end{document}
