@@ -1,13 +1,17 @@
 # Inapproximability Does Not Force Ω(t/ε) Matrix-Vector Products for Relative-Error Spectral Sums
 
+[![Palomar Verified (PALOMAR-2026-12-23-000089)](https://img.shields.io/badge/Palomar-Verified-2ea44f)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000089&version=1) [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/derezinski-epperly-meyer-2602-04842-trace-lower-bound/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/derezinski-epperly-meyer-2602-04842-trace-lower-bound/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
+**Palomar Registry (Lean-verified):** [PALOMAR-2026-12-23-000089](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000089&version=1)  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25545176](https://doi.org/10.5281/zenodo.25545176)  
 **Source Problem:** [arXiv:2602.04842](https://arxiv.org/abs/2602.04842)  
-**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md) · [Palomar Registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000089&version=1)
 
 ## Quick Idea (Overview)
 
-[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+[![Research Overview (page 1)](OVERVIEW-1.png)](OVERVIEW.pdf)
+[![Research Overview (page 2)](OVERVIEW-2.png)](OVERVIEW.pdf)
 
 **Download:** [Overview PDF](https://github.com/linh-math-proofs/derezinski-epperly-meyer-2602-04842-trace-lower-bound/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/derezinski-epperly-meyer-2602-04842-trace-lower-bound/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25545176)
 
@@ -62,9 +66,11 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
+| Palomar Registry | VERIFIED — independently re-checked and registered as [`PALOMAR-2026-12-23-000089`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000089&version=1). |
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=13 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `d6801b483922d579…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
+| GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 
 ## How to verify
 
